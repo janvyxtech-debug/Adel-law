@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f4f2ec;
+}
+
+::selection {
+  background: #c9a961;
+  color: #0a0a0a;
+}
+
+/* reveal-on-scroll utility, paired with components/Reveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 0.8, 0.24, 1),
+    transform 0.9s cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* gold section divider signature element, echoes the alef stroke + diamond in the logo */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.gold-divider .stem {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(#c9a961, transparent);
+}
+.gold-divider .diamond {
+  width: 7px;
+  height: 7px;
+  background: #c9a961;
+  transform: rotate(45deg);
+}
+
+/* subtle luxury background grid used behind hero sections */
+.grid-glow {
+  background-image: linear-gradient(rgba(201, 169, 97, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 97, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c9a961;
+  outline-offset: 3px;
+}
